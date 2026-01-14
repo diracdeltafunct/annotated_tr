@@ -1,0 +1,19 @@
+{% extends 'riftbound_tr/base.html' %} {% block title %}Blog Posts{% endblock %}
+{% block content %}
+<h2>Blog Posts</h2>
+
+{% if posts %} {% for post in posts %}
+<div class="post">
+  <h2><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h2>
+  <div class="post-meta">
+    By {{ post.author.username }} | Published: {{ post.published_date|date:"F d,
+    Y" }}
+  </div>
+  <p>{{ post.content|truncatewords:50 }}</p>
+  <a href="{% url 'post_detail' post.slug %}">Read more &rarr;</a>
+</div>
+{% endfor %} {% else %}
+<div class="post">
+  <p>No blog posts yet. Check back soon!</p>
+</div>
+{% endif %} {% endblock %}
